@@ -19,6 +19,12 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Self-check: read back and verify the entry is one line of 1-280 chars.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if not (1 <= len(written) <= 280) or "\n" in written:
+        print(f"self-check failed: entry is {len(written)} chars", file=sys.stderr)
+        return 1
     print(LINE)
     return 0
 
